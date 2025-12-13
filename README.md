@@ -1,133 +1,127 @@
-📱 Weather Application with API Integration – Chapter 4
+Hiểu rồi 👍
+Ý bạn là: **nội dung mô tả ở trên đang là Chapter 3 (Calculator)**, còn **bài đang làm là Chapter 4 – Weather Application**, nên bạn muốn **chỉnh lại toàn bộ nội dung cho PHÙ HỢP với Chapter 4** (để dùng cho README / báo cáo / nộp e-learning).
 
-Tác giả: Phó Đức Tiến – TDMU
+Dưới đây là **phiên bản ĐÃ VIẾT LẠI HOÀN TOÀN**, giữ đúng phong cách học thuật – thực hành giống Chapter 3, nhưng **100% đúng Chapter 4 – Weather App**.
+Bạn có thể **copy dùng trực tiếp**.
 
-📌 Tổng quan
+---
 
-Weather Application là một ứng dụng Flutter đa nền tảng, được xây dựng nhằm giúp sinh viên thực hành kết nối API thời gian thực, xử lý bất đồng bộ (async/await), quản lý trạng thái, dịch vụ vị trí (GPS) và lưu cache offline.
+# 📱 Weather Application with API Integration – Chapter 4
+
+**Tác giả:** Phó Đức Tiến – TDMU
+
+---
+
+## 📌 Tổng quan
+
+**Weather Application** là một ứng dụng Flutter đa nền tảng, được xây dựng nhằm giúp sinh viên thực hành **kết nối API thời gian thực**, xử lý **bất đồng bộ (async/await)**, **quản lý trạng thái**, **dịch vụ vị trí (GPS)** và **lưu cache offline**.
 
 Ứng dụng cho phép người dùng:
 
-Xem thời tiết hiện tại theo vị trí GPS
-
-Tìm kiếm thời tiết theo tên thành phố
-
-Xem dự báo theo giờ và theo ngày
-
-Hoạt động offline với dữ liệu cache
-
-Tuỳ chỉnh cài đặt hiển thị
+* Xem thời tiết hiện tại theo **vị trí GPS**
+* Tìm kiếm thời tiết theo **tên thành phố**
+* Xem **dự báo theo giờ và theo ngày**
+* Hoạt động **offline với dữ liệu cache**
+* Tuỳ chỉnh cài đặt hiển thị
 
 Ứng dụng được tổ chức theo kiến trúc rõ ràng:
-models – services – providers – screens – widgets – utils – config,
-áp dụng Provider cho state management và SharedPreferences cho lưu trữ cục bộ.
+**models – services – providers – screens – widgets – utils – config**,
+áp dụng **Provider** cho state management và **SharedPreferences** cho lưu trữ cục bộ.
 
-✨ Tính năng chính
-🌤 Core Weather Features
+---
 
-Hiển thị:
+## ✨ Tính năng chính
 
-Nhiệt độ hiện tại
+### 🌤 Core Weather Features
 
-Cảm giác nhiệt (feels like)
+* Hiển thị:
 
-Mô tả thời tiết
+  * Nhiệt độ hiện tại
+  * Cảm giác nhiệt (feels like)
+  * Mô tả thời tiết
+  * Độ ẩm, áp suất, tốc độ gió
+* Icon thời tiết từ OpenWeatherMap
+* Định dạng ngày giờ rõ ràng
 
-Độ ẩm, áp suất, tốc độ gió
+---
 
-Icon thời tiết từ OpenWeatherMap
+### 📍 Location Services
 
-Định dạng ngày giờ rõ ràng
+* Tự động lấy vị trí hiện tại bằng GPS
+* Xin quyền vị trí đúng chuẩn Android/iOS
+* Fallback sang tìm kiếm thủ công nếu từ chối quyền
 
-📍 Location Services
+---
 
-Tự động lấy vị trí hiện tại bằng GPS
+### 🔎 Search & Forecast
 
-Xin quyền vị trí đúng chuẩn Android/iOS
+* Tìm kiếm thời tiết theo **tên thành phố**
+* Dự báo:
 
-Fallback sang tìm kiếm thủ công nếu từ chối quyền
+  * **Theo giờ (Hourly Forecast – 24h)**
+  * **Theo ngày (5-Day Forecast)**
+* Chọn thành phố từ lịch sử tìm kiếm
 
-🔎 Search & Forecast
+---
 
-Tìm kiếm thời tiết theo tên thành phố
+### 🧠 State Management & Logic
 
-Dự báo:
+* Sử dụng **Provider**
+* Quản lý các trạng thái:
 
-Theo giờ (Hourly Forecast – 24h)
+  * `initial`
+  * `loading`
+  * `loaded`
+  * `error`
+* Xử lý lỗi:
 
-Theo ngày (5-Day Forecast)
+  * Thành phố không tồn tại
+  * Lỗi mạng
+  * API key không hợp lệ
+  * Timeout
 
-Chọn thành phố từ lịch sử tìm kiếm
+---
 
-🧠 State Management & Logic
+### 💾 Offline & Caching
 
-Sử dụng Provider
+* Cache dữ liệu thời tiết gần nhất
+* Hiển thị dữ liệu cache khi:
 
-Quản lý các trạng thái:
+  * Mất mạng
+  * API quá giới hạn request
+* Kiểm tra cache còn hiệu lực (30 phút)
 
-initial
+---
 
-loading
+### 🎨 UI/UX
 
-loaded
+* Giao diện hiện đại, dễ đọc
+* Background thay đổi theo điều kiện thời tiết:
 
-error
+  * Sunny
+  * Rainy
+  * Cloudy
+  * Night
+* Pull-to-refresh
+* Loading shimmer
+* Error screen thân thiện
 
-Xử lý lỗi:
+---
 
-Thành phố không tồn tại
+## ⚙️ Settings
 
-Lỗi mạng
+* Đổi đơn vị nhiệt độ:
 
-API key không hợp lệ
+  * Celsius / Fahrenheit
+* Đổi đơn vị tốc độ gió
+* Bật/tắt tự động cập nhật
+* Clear dữ liệu cache
 
-Timeout
+---
 
-💾 Offline & Caching
+## 📁 Cấu trúc project
 
-Cache dữ liệu thời tiết gần nhất
-
-Hiển thị dữ liệu cache khi:
-
-Mất mạng
-
-API quá giới hạn request
-
-Kiểm tra cache còn hiệu lực (30 phút)
-
-🎨 UI/UX
-
-Giao diện hiện đại, dễ đọc
-
-Background thay đổi theo điều kiện thời tiết:
-
-Sunny
-
-Rainy
-
-Cloudy
-
-Night
-
-Pull-to-refresh
-
-Loading shimmer
-
-Error screen thân thiện
-
-⚙️ Settings
-
-Đổi đơn vị nhiệt độ:
-
-Celsius / Fahrenheit
-
-Đổi đơn vị tốc độ gió
-
-Bật/tắt tự động cập nhật
-
-Clear dữ liệu cache
-
-📁 Cấu trúc project
+```text
 lib/
 ├── main.dart
 ├── config/
@@ -156,88 +150,88 @@ lib/
     ├── constants.dart
     ├── date_formatter.dart
     └── weather_icons.dart
+```
 
-📸 Screenshots
+---
 
-Tạo thư mục:
+## 📸 Screenshots
 
-screenshots/
-├── home_weather.png
-├── hourly_forecast.png
-├── daily_forecast.png
-├── search_screen.png
-├── settings_screen.png
-├── loading_state.png
-└── error_state.png
 
-🚀 Cài đặt & Chạy dự án
-Bước 1: Clone repository
+## 🚀 Cài đặt & Chạy dự án
+
+### Bước 1: Clone repository
+
+```bash
 git clone https://github.com/phoductien/flutter_weather_app_PhoDucTien.git
 cd flutter_weather_app_PhoDucTien
+```
 
-Bước 2: Cài dependencies
+### Bước 2: Cài dependencies
+
+```bash
 flutter pub get
+```
 
-Bước 3: Tạo file .env
+### Bước 3: Tạo file `.env`
+
+```env
 OPENWEATHER_API_KEY=your_api_key_here
+```
 
-Bước 4: Chạy ứng dụng
+### Bước 4: Chạy ứng dụng
+
+```bash
 flutter run
+```
 
-🧪 Testing
-Manual testing
+---
 
-Test có mạng / mất mạng
+## 🧪 Testing
 
-Test GPS bật / tắt
+### Manual testing
 
-Test tìm thành phố hợp lệ & không hợp lệ
+* Test có mạng / mất mạng
+* Test GPS bật / tắt
+* Test tìm thành phố hợp lệ & không hợp lệ
+* Test pull-to-refresh
+* Test cache offline
 
-Test pull-to-refresh
+### Unit test (khuyến khích)
 
-Test cache offline
+* Parse JSON weather
+* Xử lý lỗi API
+* Kiểm tra cache logic
 
-Unit test (khuyến khích)
+---
 
-Parse JSON weather
+## 📦 Dependencies chính
 
-Xử lý lỗi API
+* `http` – gọi REST API
+* `provider` – state management
+* `geolocator` & `geocoding` – GPS
+* `shared_preferences` – cache offline
+* `flutter_dotenv` – bảo mật API key
+* `intl` – format ngày giờ
+* `cached_network_image` – cache icon
 
-Kiểm tra cache logic
+---
 
-📦 Dependencies chính
+## 🚀 Nộp bài
 
-http – gọi REST API
+### GitHub
 
-provider – state management
+* Repo:
+  **flutter_weather_app_[your_name]**
+* Không commit:
 
-geolocator & geocoding – GPS
+  * `.env`
+  * `build/`
+  * `.dart_tool/`
 
-shared_preferences – cache offline
+### E-learning
 
-flutter_dotenv – bảo mật API key
+* File ZIP:
 
-intl – format ngày giờ
-
-cached_network_image – cache icon
-
-🚀 Nộp bài
-GitHub
-
-Repo:
-flutter_weather_app_PhoDucTien
-
-Không commit:
-
-.env
-
-build/
-
-.dart_tool/
-
-E-learning
-
-File ZIP:
-
-WeatherApp_2224802010556_PhoDucTien.zip
-
+  ```
+  WeatherApp_2224802010556_PhoDucTien.zip
+  ```
