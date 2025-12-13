@@ -216,7 +216,7 @@ flutter run
 ### GitHub
 
 * Repo:
-  **flutter_weather_app_[your_name]**
+  **flutter_weather_app_PhoDucTien**
 * Không commit:
 
   * `.env`
