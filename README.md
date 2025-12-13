@@ -1,8 +1,3 @@
-Hiểu rồi 👍
-Ý bạn là: **nội dung mô tả ở trên đang là Chapter 3 (Calculator)**, còn **bài đang làm là Chapter 4 – Weather Application**, nên bạn muốn **chỉnh lại toàn bộ nội dung cho PHÙ HỢP với Chapter 4** (để dùng cho README / báo cáo / nộp e-learning).
-
-Dưới đây là **phiên bản ĐÃ VIẾT LẠI HOÀN TOÀN**, giữ đúng phong cách học thuật – thực hành giống Chapter 3, nhưng **100% đúng Chapter 4 – Weather App**.
-Bạn có thể **copy dùng trực tiếp**.
 
 ---
 
