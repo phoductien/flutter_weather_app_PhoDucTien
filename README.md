@@ -29,7 +29,7 @@ Hiển thị:
 
 Nhiệt độ hiện tại
 
-Cảm giác nhiệt
+Cảm giác nhiệt (feels like)
 
 Mô tả thời tiết
 
@@ -241,31 +241,3 @@ File ZIP:
 
 WeatherApp_2224802010556_PhoDucTien.zip
 
-
-Bao gồm:
-
-lib/
-
-pubspec.yaml
-
-screenshots/
-
-test/
-
-🎯 Kết quả đạt được
-
-Sau Chapter 4, sinh viên đạt được:
-
-Thành thạo REST API trong Flutter
-
-Hiểu async/await & Future
-
-Làm việc với GPS & permission
-
-State management bằng Provider
-
-Xây dựng app offline-first
-
-Quản lý API key an toàn
-
-Viết ứng dụng Flutter chuẩn thực tế
